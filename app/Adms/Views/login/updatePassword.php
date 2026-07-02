@@ -8,6 +8,7 @@
         <h1>Atualizar Senha</h1>
         <div class="login-form-wrapper">
             <form action="" method="POST" id="update-password" class="app-form">
+                <?= \App\Helpers\Csrf::field() ?>
                 <label for="password"><i class="fa-solid fa-key"></i> Senha</label>
                 <input type="password" id="password" name="password" placeholder="Digite sua nova senha" required>
 

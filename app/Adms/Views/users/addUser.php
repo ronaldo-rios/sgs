@@ -15,6 +15,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-adduser" class="app-form">
+            <?= \App\Helpers\Csrf::field() ?>
             <label for="name">Nome</label>
             <input type="text" id="name" name="name" placeholder="Digite o nome completo" required>
 

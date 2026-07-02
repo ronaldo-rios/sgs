@@ -17,6 +17,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-editaccesslevel" class="app-form">
+            <?= \App\Helpers\Csrf::field() ?>
             <input type="hidden" name="id" value="<?= htmlspecialchars($accesslevel['id']) ?>">
 
             <label for="name">Nome</label>

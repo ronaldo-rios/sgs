@@ -28,6 +28,7 @@ $oldImage = ! empty($infoUser['image'])
 
     <div class="form-card">
         <form action="" method="POST" id="form-edituser" class="app-form form-grid" enctype="multipart/form-data">
+            <?= \App\Helpers\Csrf::field() ?>
             <input type="hidden" name="id" value="<?= $infoUser['id'] ?>">
 
             <div class="form-field form-field--full">

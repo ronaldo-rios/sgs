@@ -15,6 +15,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-addpagetype" class="app-form">
+            <?= \App\Helpers\Csrf::field() ?>
             <label for="type_name">Nome</label>
             <input type="text" id="type_name" name="type_name" placeholder="Nome do tipo de página" required>
 

@@ -2,6 +2,9 @@
 
 namespace Core;
 
+use App\Helpers\Csrf;
+use App\Helpers\Flash;
+use App\Helpers\Redirect;
 use Core\Config;
 use Core\SlugControllerOrMethod;
 
@@ -74,7 +77,28 @@ class ConfigController
 
     public function loadPage(): void
     {
+        $this->verifyCsrf();
         LoadPageLevels::load($this->urlController, $this->urlMethod, $this->urlParameter);
+    }
+
+    /**
+     * Verify the CSRF token on every POST request before dispatching to any
+     * controller. On failure the user is sent back to the originating page
+     * (the form re-renders via GET) with an error message.
+     */
+    private function verifyCsrf(): void
+    {
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+            return;
+        }
+
+        if (Csrf::isValid($_POST[Csrf::fieldName()] ?? null)) {
+            return;
+        }
+
+        Flash::danger('Sessão expirada ou requisição inválida. Recarregue a página e tente novamente.');
+        $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+        Redirect::to($path !== '' && strcasecmp($path, 'index.php') !== 0 ? $path : 'login/index');
     }
 
     /**
