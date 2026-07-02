@@ -20,6 +20,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-addpage" class="app-form form-grid">
+            <?= \App\Helpers\Csrf::field() ?>
             <div class="form-field form-field--full">
                 <label for="name_page">Nome da página</label>
                 <input

@@ -20,6 +20,7 @@ $editConfigEmail = $edit;
 
     <div class="form-card">
         <form action="" method="POST" id="form-editemailservers" class="app-form form-grid">
+            <?= \App\Helpers\Csrf::field() ?>
             <input type="hidden" name="id" value="<?= $editConfigEmail['id'] ?>">
 
             <div class="form-field">

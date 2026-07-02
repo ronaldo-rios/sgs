@@ -17,6 +17,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-editpagetype" class="app-form">
+            <?= \App\Helpers\Csrf::field() ?>
             <input type="hidden" name="id" value="<?= htmlspecialchars($pagetype['id']) ?>">
 
             <label for="type_name">Nome</label>

@@ -5,6 +5,7 @@
 <div id="msg"></div>
 
 <form action="" method="POST" id="form-editprofiler" enctype="multipart/form-data">
+    <?= \App\Helpers\Csrf::field() ?>
     <input type="hidden" name="id" value="<?= $_SESSION['user_id']; ?>">
 
 <?php

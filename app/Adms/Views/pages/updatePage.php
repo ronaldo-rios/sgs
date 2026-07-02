@@ -21,6 +21,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-editpage" class="app-form form-grid">
+            <?= \App\Helpers\Csrf::field() ?>
             <input type="hidden" name="id" value="<?= $page['id'] ?>">
 
             <div class="form-field form-field--full">

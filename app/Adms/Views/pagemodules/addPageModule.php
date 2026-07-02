@@ -15,6 +15,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-addpagemodule" class="app-form">
+            <?= \App\Helpers\Csrf::field() ?>
             <label for="name_module">Nome</label>
             <input type="text" id="name_module" name="name_module" placeholder="Nome do módulo de página" required>
 

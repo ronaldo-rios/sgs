@@ -15,6 +15,7 @@
 
     <div class="form-card">
         <form action="" method="POST" id="form-addemailservers" class="app-form form-grid">
+            <?= \App\Helpers\Csrf::field() ?>
             <div class="form-field">
                 <label for="title">Título do E-mail</label>
                 <input type="text" id="title" name="title" placeholder="Digite o título do e-mail" required>

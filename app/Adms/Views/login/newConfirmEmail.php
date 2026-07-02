@@ -8,6 +8,7 @@
         <h1>Novo Link</h1>
         <div class="login-form-wrapper">
             <form action="" method="POST" id="form-new-confirm-email" class="app-form">
+                <?= \App\Helpers\Csrf::field() ?>
                 <label for="emailconfirm"><i class="fa-solid fa-envelope"></i> E-mail</label>
                 <input type="email" id="emailconfirm" name="email" placeholder="Digite o seu e-mail" required>
 

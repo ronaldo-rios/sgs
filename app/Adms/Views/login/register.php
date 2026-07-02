@@ -9,6 +9,7 @@
         <h1>Novo Registro de Usuário</h1>
 
         <form action="" method="POST" id="form-newuser" class="app-form">
+            <?= \App\Helpers\Csrf::field() ?>
             <label for="name"><i class="fa-solid fa-id-card"></i> Nome</label>
             <input type="text" id="name" name="name" placeholder="Digite o nome completo" required>
 

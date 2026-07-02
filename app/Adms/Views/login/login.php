@@ -9,6 +9,7 @@
         <h1>Área Restrita</h1>
         <div class="login-form-wrapper">
             <form action="" method="POST" id="form-login" class="app-form">
+                <?= \App\Helpers\Csrf::field() ?>
                 <label for="user"><i class="fa-solid fa-circle-user"></i> Usuário</label>
                 <input type="text" id="user" name="user" oninput="toUpperCase(event)" placeholder="Digite o usuário" required>
 
