@@ -1,4 +1,4 @@
-<?php if (! empty($renderMainLayout)) : ?>
+<?php if ($this->layout === 'app') : ?>
         <!-- div close .wrapper -->
         </div>
     <!-- div close .content -->

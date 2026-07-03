@@ -1,9 +1,5 @@
 <?php
 
-/* Signal to footer.php that the main layout (with sidebar) has been loaded,
-so that it closes the .wrapper and .content containers correctly. */
-$renderMainLayout = true;
-
 // Identify the current controller from the URL to mark the active menu item
 $currentPath = strtolower(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '');
 $isActive = static fn (string $controller): string =>
