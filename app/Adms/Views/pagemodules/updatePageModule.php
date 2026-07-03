@@ -18,20 +18,20 @@
     <div class="form-card">
         <form action="" method="POST" id="form-editpagemodule" class="app-form">
             <?= \App\Helpers\Csrf::field() ?>
-            <input type="hidden" name="id" value="<?= htmlspecialchars($pagemodule['id']) ?>">
+            <input type="hidden" name="id" value="<?= esc($pagemodule['id']) ?>">
 
             <label for="name_module">Nome</label>
             <input type="text" id="name_module" name="name_module"
-                value="<?= htmlspecialchars($pagemodule['name_module'] ?? '') ?>"
+                value="<?= esc($pagemodule['name_module'] ?? '') ?>"
                 placeholder="Nome do módulo de página" required>
 
             <label for="type_module">Tipo</label>
             <input type="text" id="type_module" name="type_module"
-                value="<?= htmlspecialchars($pagemodule['type_module'] ?? '') ?>"
+                value="<?= esc($pagemodule['type_module'] ?? '') ?>"
                 placeholder="Tipo do módulo de página" required>
 
             <label for="obs">Observação</label>
-            <textarea id="obs" name="obs" placeholder="Observação (opcional)"><?= htmlspecialchars($pagemodule['obs'] ?? '') ?></textarea>
+            <textarea id="obs" name="obs" placeholder="Observação (opcional)"><?= esc($pagemodule['obs'] ?? '') ?></textarea>
 
             <button type="submit" name="send_update_page_module" value="Atualizar">Atualizar</button>
         </form>

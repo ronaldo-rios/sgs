@@ -29,8 +29,8 @@ $isActive = static fn (string $controller): string =>
         $sidebarMenuItems = \App\Helpers\SidebarMenuPermissions::checkPermissionsSidebarMenus();
         foreach ($sidebarMenuItems as $menuItem):
         ?>
-            <a href="<?= \Core\Config::url() ?>/<?= $menuItem['controller_in_the_main'] ?>/<?= $menuItem['method_in_the_main'] ?>" class="sidebar__nav<?= $isActive($menuItem['controller_in_the_main']) ?>">
-                <i class="icon <?= $menuItem['icon'] ?>"></i><span><?= $menuItem['name_page'] ?></span>
+            <a href="<?= \Core\Config::url() ?>/<?= esc($menuItem['controller_in_the_main']) ?>/<?= esc($menuItem['method_in_the_main']) ?>" class="sidebar__nav<?= $isActive($menuItem['controller_in_the_main']) ?>">
+                <i class="icon <?= esc($menuItem['icon']) ?>"></i><span><?= esc($menuItem['name_page']) ?></span>
             </a>
         <?php endforeach ?>
 

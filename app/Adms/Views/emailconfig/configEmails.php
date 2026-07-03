@@ -39,11 +39,11 @@ $buttonPermissions = $buttonpermissions ?? [];
                 <tbody>
                     <?php foreach ($configEmails as $emailServer) : ?>
                         <tr>
-                            <td><?= $emailServer['name'] ?></td>
-                            <td><?= $emailServer['title'] ?></td>
-                            <td><?= $emailServer['host'] ?></td>
+                            <td><?= esc($emailServer['name']) ?></td>
+                            <td><?= esc($emailServer['title']) ?></td>
+                            <td><?= esc($emailServer['host']) ?></td>
                             <td><?= (string) $emailServer['port'] ?></td>
-                            <td><?= $emailServer['email'] ?></td>
+                            <td><?= esc($emailServer['email']) ?></td>
                             <td>
                                 <div class="list-table__actions">
                                     <?php if (!empty($buttonPermissions['update'])) : ?>

@@ -16,7 +16,7 @@ $buttonPermissions = $buttonpermissions ?? [];
 <div class="list-page">
     <div class="list-page__header">
         <h2 class="list-page__title">
-            Permissões<?= !empty($accessLevel) ? ' ' . $accessLevel : '' ?>
+            Permissões<?= !empty($accessLevel) ? ' ' . esc($accessLevel) : '' ?>
         </h2>
         <div class="list-page__actions">
             <a href="<?= \Core\Config::url() ?>/access-levels/index" class="btn btn-outline">
@@ -43,24 +43,24 @@ $buttonPermissions = $buttonpermissions ?? [];
                     <?php foreach ($listPermissions as $permission) : ?>
                         <?php $liberado = $permission['permission'] === 'Liberado'; ?>
                         <tr>
-                            <td><?= $permission['name_page'] ?></td>
+                            <td><?= esc($permission['name_page']) ?></td>
                             <td>
                                 <?php if (!empty($buttonPermissions['update'])) : ?>
-                                    <a href="<?= \Core\Config::url() ?>/update-permission/index/<?= $permission['id'] ?>?level=<?= $permission['access_level_id'] ?>&page=<?= $currentPage ?>"
+                                    <a href="<?= \Core\Config::url() ?>/update-permission/index/<?= (int) $permission['id'] ?>?level=<?= (int) $permission['access_level_id'] ?>&page=<?= (int) $currentPage ?>"
                                         class="btn btn-sm <?= $liberado ? 'btn-success' : 'btn-danger' ?>"
                                         title="Clique para <?= $liberado ? 'bloquear' : 'liberar' ?>">
                                         <i class="fa-solid <?= $liberado ? 'fa-lock-open' : 'fa-lock' ?>"></i>
-                                        <?= $permission['permission'] ?>
+                                        <?= esc($permission['permission']) ?>
                                     </a>
                                 <?php else : ?>
                                     <span class="btn btn-sm <?= $liberado ? 'btn-success' : 'btn-danger' ?>">
                                         <i class="fa-solid <?= $liberado ? 'fa-lock-open' : 'fa-lock' ?>"></i>
-                                        <?= $permission['permission'] ?>
+                                        <?= esc($permission['permission']) ?>
                                     </span>
                                 <?php endif; ?>
                             </td>
-                            <td><?= $permission['sidebar'] ?></td>
-                            <td><?= $permission['order_level_page'] ?></td>
+                            <td><?= esc($permission['sidebar']) ?></td>
+                            <td><?= esc($permission['order_level_page']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

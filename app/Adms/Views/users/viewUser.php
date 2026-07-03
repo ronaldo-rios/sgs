@@ -43,7 +43,7 @@
                     <div class="view-field view-field--media">
                         <dt><?= $label ?></dt>
                         <dd>
-                            <img class="view-image" src="<?= $imageSrc ?>" alt="<?= $viewUser['name'] ?>">
+                            <img class="view-image" src="<?= esc($imageSrc) ?>" alt="<?= esc($viewUser['name']) ?>">
                         </dd>
                     </div>
                 <?php
@@ -64,8 +64,8 @@
                     <div class="view-field">
                         <dt><?= $label ?></dt>
                         <dd>
-                            <span class="view-status" style="color: <?= $viewUser['color'] ?>">
-                                <strong><?= $value ?></strong>
+                            <span class="view-status" style="color: <?= esc($viewUser['color']) ?>">
+                                <strong><?= esc($value) ?></strong>
                             </span>
                         </dd>
                     </div>
@@ -75,7 +75,7 @@
                 ?>
                     <div class="view-field">
                         <dt><?= $label ?></dt>
-                        <dd><?= $value ?></dd>
+                        <dd><?= esc($value) ?></dd>
                     </div>
                 <?php
                         }
@@ -85,10 +85,10 @@
             </dl>
 
             <div class="view-actions">
-                <a href="<?= \Core\Config::url() ?>/update-user/index/<?= $viewUser['id'] ?>" class="btn btn-outline">
+                <a href="<?= \Core\Config::url() ?>/update-user/index/<?= (int) $viewUser['id'] ?>" class="btn btn-outline">
                     <i class="fa-solid fa-pen"></i> Editar
                 </a>
-                <a href="<?= \Core\Config::url() ?>/delete-user/index/<?= $viewUser['id'] ?>"
+                <a href="<?= \Core\Config::url() ?>/delete-user/index/<?= (int) $viewUser['id'] ?>"
                    class="btn btn-danger"
                    onclick="return confirm('Tem certeza que deseja excluir este usuário?');">
                     <i class="fa-solid fa-trash"></i> Excluir

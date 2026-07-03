@@ -23,31 +23,31 @@
             <dl class="view-details">
                 <div class="view-field">
                     <dt>Nome da página</dt>
-                    <dd><?= $page['name_page'] ?></dd>
+                    <dd><?= esc($page['name_page']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Tipo</dt>
-                    <dd><?= $page['type_name'] ?></dd>
+                    <dd><?= esc($page['type_name']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Módulo</dt>
-                    <dd><?= $page['module_name'] ?></dd>
+                    <dd><?= esc($page['module_name']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Classe</dt>
-                    <dd><?= $page['controller'] ?></dd>
+                    <dd><?= esc($page['controller']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Método</dt>
-                    <dd><?= $page['method'] ?></dd>
+                    <dd><?= esc($page['method']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Classe no menu</dt>
-                    <dd><?= $page['controller_in_the_main'] ?></dd>
+                    <dd><?= esc($page['controller_in_the_main']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Método no menu</dt>
-                    <dd><?= $page['method_in_the_main'] ?></dd>
+                    <dd><?= esc($page['method_in_the_main']) ?></dd>
                 </div>
                 <div class="view-field">
                     <dt>Pública</dt>
@@ -64,13 +64,13 @@
                 <?php if (! empty($page['icon'])) : ?>
                     <div class="view-field">
                         <dt>Ícone</dt>
-                        <dd><i class="<?= $page['icon'] ?>"></i> <?= $page['icon'] ?></dd>
+                        <dd><i class="<?= esc($page['icon']) ?>"></i> <?= esc($page['icon']) ?></dd>
                     </div>
                 <?php endif; ?>
                 <?php if (! empty($page['obs'])) : ?>
                     <div class="view-field">
                         <dt>Observação</dt>
-                        <dd><?= $page['obs'] ?></dd>
+                        <dd><?= esc($page['obs']) ?></dd>
                     </div>
                 <?php endif; ?>
                 <?php if ($createdAt !== false) : ?>
@@ -88,10 +88,10 @@
             </dl>
 
             <div class="view-actions">
-                <a href="<?= \Core\Config::url() ?>/update-page/index/<?= $page['id'] ?>" class="btn btn-outline">
+                <a href="<?= \Core\Config::url() ?>/update-page/index/<?= (int) $page['id'] ?>" class="btn btn-outline">
                     <i class="fa-solid fa-pen"></i> Editar
                 </a>
-                <a href="<?= \Core\Config::url() ?>/delete-page/index/<?= $page['id'] ?>"
+                <a href="<?= \Core\Config::url() ?>/delete-page/index/<?= (int) $page['id'] ?>"
                    class="btn btn-danger"
                    onclick="return confirm('Tem certeza que deseja excluir esta página?');">
                     <i class="fa-solid fa-trash"></i> Excluir

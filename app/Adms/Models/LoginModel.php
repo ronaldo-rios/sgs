@@ -51,6 +51,8 @@ class LoginModel
     {
         $hash = trim((string) ($resultUser['password']));
         if (password_verify($this->data['password'], $hash)) {
+            
+            session_regenerate_id(true);
             $_SESSION['user_id']           = $resultUser['id'];
             $_SESSION['user_name']         = $resultUser['name'];
             $_SESSION['user_email']        = $resultUser['email'];

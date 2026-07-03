@@ -27,7 +27,7 @@
                     type="text"
                     id="name_page"
                     name="name_page"
-                    value="<?= $name_page ?? '' ?>"
+                    value="<?= esc($name_page ?? '') ?>"
                     placeholder="Nome da página" required
                 >
             </div>
@@ -38,14 +38,14 @@
                     type="text"
                     id="controller"
                     name="controller"
-                    value="<?= $controller ?? '' ?>"
+                    value="<?= esc($controller ?? '') ?>"
                     placeholder="Controller da rota Ex: ListUsers" required
                 />
             </div>
 
             <div class="form-field">
                 <label for="method">Método</label>
-                <input type="text" id="method" name="method" value="<?= $method ?? '' ?>" placeholder="Método da rota" required>
+                <input type="text" id="method" name="method" value="<?= esc($method ?? '') ?>" placeholder="Método da rota" required>
             </div>
 
             <div class="form-field">
@@ -54,14 +54,14 @@
                     type="text"
                     id="controller_in_the_main"
                     name="controller_in_the_main"
-                    value="<?= $controller_in_the_main ?? '' ?>"
+                    value="<?= esc($controller_in_the_main ?? '') ?>"
                     placeholder="Controller exibido no menu. Ex: list-users" required
                 >
             </div>
 
             <div class="form-field">
                 <label for="method_in_the_main">Método principal</label>
-                <input type="text" id="method_in_the_main" name="method_in_the_main" value="<?= $method_in_the_main ?? '' ?>" placeholder="Método exibido no menu" required>
+                <input type="text" id="method_in_the_main" name="method_in_the_main" value="<?= esc($method_in_the_main ?? '') ?>" placeholder="Método exibido no menu" required>
             </div>
 
             <div class="form-field">
@@ -69,8 +69,8 @@
                 <select id="page_type_id" name="page_type_id" required>
                     <option value="" disabled <?= empty($page_type_id) ? 'selected' : '' ?>>Selecione...</option>
                     <?php foreach ($page_types as $type) : ?>
-                        <option value="<?= $type['id'] ?>" <?= ($page_type_id ?? '') == $type['id'] ? 'selected' : '' ?>>
-                            <?= $type['type_name'] ?>
+                        <option value="<?= (int) $type['id'] ?>" <?= ($page_type_id ?? '') == $type['id'] ? 'selected' : '' ?>>
+                            <?= esc($type['type_name']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -81,8 +81,8 @@
                 <select id="page_module_id" name="page_module_id" required>
                     <option value="" disabled <?= empty($page_module_id) ? 'selected' : '' ?>>Selecione...</option>
                     <?php foreach ($page_modules as $module) : ?>
-                        <option value="<?= $module['id'] ?>" <?= ($page_module_id ?? '') == $module['id'] ? 'selected' : '' ?>>
-                            <?= $module['name_module'] ?>
+                        <option value="<?= (int) $module['id'] ?>" <?= ($page_module_id ?? '') == $module['id'] ? 'selected' : '' ?>>
+                            <?= esc($module['name_module']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -114,12 +114,12 @@
 
             <div class="form-field">
                 <label for="icon">Ícone</label>
-                <input type="text" id="icon" name="icon" value="<?= $icon ?? '' ?>" placeholder="Ex.: fa-solid fa-house">
+                <input type="text" id="icon" name="icon" value="<?= esc($icon ?? '') ?>" placeholder="Ex.: fa-solid fa-house">
             </div>
 
             <div class="form-field form-field--full">
                 <label for="obs">Observação</label>
-                <textarea id="obs" name="obs" placeholder="Observação (opcional)"><?= $obs ?? '' ?></textarea>
+                <textarea id="obs" name="obs" placeholder="Observação (opcional)"><?= esc($obs ?? '') ?></textarea>
             </div>
 
             <button type="submit" name="send_add_page" value="Cadastrar">Cadastrar</button>

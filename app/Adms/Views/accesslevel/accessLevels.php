@@ -41,8 +41,8 @@ $buttonPermissions = $buttonpermissions ?? [];
                 <tbody>
                     <?php foreach ($accesslevels as $access) : ?>
                         <tr>
-                            <td><?= htmlspecialchars($access['access_level']) ?></td>
-                            <td><?= htmlspecialchars($access['order_level']) ?></td>
+                            <td><?= esc($access['access_level']) ?></td>
+                            <td><?= esc($access['order_level']) ?></td>
                             <td>
                                 <div class="list-table__actions">
                                     <?php if (!empty($buttonPermissions['permissions'])) : ?>

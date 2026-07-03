@@ -29,12 +29,12 @@ $oldImage = ! empty($infoUser['image'])
     <div class="form-card">
         <form action="" method="POST" id="form-edituser" class="app-form form-grid" enctype="multipart/form-data">
             <?= \App\Helpers\Csrf::field() ?>
-            <input type="hidden" name="id" value="<?= $infoUser['id'] ?>">
+            <input type="hidden" name="id" value="<?= (int) $infoUser['id'] ?>">
 
             <div class="form-field form-field--full">
                 <label>Imagem atual</label>
                 <span id="preview-img" class="form-preview">
-                    <img src="<?= $oldImage ?>" alt="Imagem do usuário">
+                    <img src="<?= esc($oldImage) ?>" alt="Imagem do usuário">
                 </span>
             </div>
 
@@ -45,22 +45,22 @@ $oldImage = ! empty($infoUser['image'])
 
             <div class="form-field">
                 <label for="name">Nome</label>
-                <input type="text" id="name" name="name" placeholder="Digite o nome completo" value="<?= htmlspecialchars($infoUser['name']) ?>" required>
+                <input type="text" id="name" name="name" placeholder="Digite o nome completo" value="<?= esc($infoUser['name']) ?>" required>
             </div>
 
             <div class="form-field">
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" placeholder="Digite o e-mail" value="<?= htmlspecialchars($infoUser['email']) ?>" required>
+                <input type="email" id="email" name="email" placeholder="Digite o e-mail" value="<?= esc($infoUser['email']) ?>" required>
             </div>
 
             <div class="form-field">
                 <label for="user">Usuário</label>
-                <input type="text" id="user" name="user" oninput="toUpperCase(event)" placeholder="Digite o usuário" value="<?= htmlspecialchars($infoUser['user']) ?>" required>
+                <input type="text" id="user" name="user" oninput="toUpperCase(event)" placeholder="Digite o usuário" value="<?= esc($infoUser['user']) ?>" required>
             </div>
 
             <div class="form-field">
                 <label for="password">Senha</label>
-                <input type="password" id="password" name="password" placeholder="Digite a senha" value="<?= htmlspecialchars($infoUser['password']) ?>" required>
+                <input type="password" id="password" name="password" placeholder="Digite a senha" value="<?= esc($infoUser['password']) ?>" required>
             </div>
 
             <div class="form-field">
@@ -68,8 +68,8 @@ $oldImage = ! empty($infoUser['image'])
                 <select id="user_situation_id" name="user_situation_id" required>
                     <option value="">Selecione</option>
                     <?php foreach ($selectSituation as $situation) : ?>
-                        <option value="<?= $situation['id'] ?>" <?= $infoUser['user_situation_id'] == $situation['id'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($situation['situation_name']) ?>
+                        <option value="<?= (int) $situation['id'] ?>" <?= $infoUser['user_situation_id'] == $situation['id'] ? 'selected' : '' ?>>
+                            <?= esc($situation['situation_name']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -80,8 +80,8 @@ $oldImage = ! empty($infoUser['image'])
                 <select id="access_level_id" name="access_level_id" required>
                     <option value="">Selecione</option>
                     <?php foreach ($selectAccessLevel as $accessLevel) : ?>
-                        <option value="<?= $accessLevel['id'] ?>" <?= $infoUser['access_level_id'] == $accessLevel['id'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($accessLevel['access_level']) ?>
+                        <option value="<?= (int) $accessLevel['id'] ?>" <?= $infoUser['access_level_id'] == $accessLevel['id'] ? 'selected' : '' ?>>
+                            <?= esc($accessLevel['access_level']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
