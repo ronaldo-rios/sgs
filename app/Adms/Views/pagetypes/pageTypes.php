@@ -36,8 +36,8 @@ $buttonPermissions = $buttonpermissions ?? [];
                 <tbody>
                     <?php foreach ($pagetypes as $type) : ?>
                         <tr>
-                            <td><?= htmlspecialchars($type['type_name']) ?></td>
-                            <td><?= htmlspecialchars($type['order_page_type']) ?></td>
+                            <td><?= esc($type['type_name']) ?></td>
+                            <td><?= esc($type['order_page_type']) ?></td>
                             <td>
                                 <div class="list-table__actions">
                                     <?php if (!empty($buttonPermissions['view'])) : ?>

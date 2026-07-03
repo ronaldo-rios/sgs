@@ -37,7 +37,7 @@
                     <div class="view-field view-field--media">
                         <dt><?= $label ?></dt>
                         <dd>
-                            <img class="view-image" src="<?= $imageSrc ?>" alt="<?= $profile['name'] ?>">
+                            <img class="view-image" src="<?= esc($imageSrc) ?>" alt="<?= esc($profile['name']) ?>">
                         </dd>
                     </div>
                 <?php
@@ -46,7 +46,7 @@
                 ?>
                     <div class="view-field">
                         <dt><?= $label ?></dt>
-                        <dd><?= $value ?></dd>
+                        <dd><?= esc($value) ?></dd>
                     </div>
                 <?php
                         }

@@ -37,9 +37,9 @@ $buttonPermissions = $buttonpermissions ?? [];
                 <tbody>
                     <?php foreach ($pagemodules as $module) : ?>
                         <tr>
-                            <td><?= htmlspecialchars($module['name_module']) ?></td>
-                            <td><?= htmlspecialchars($module['type_module']) ?></td>
-                            <td><?= htmlspecialchars($module['order_module']) ?></td>
+                            <td><?= esc($module['name_module']) ?></td>
+                            <td><?= esc($module['type_module']) ?></td>
+                            <td><?= esc($module['order_module']) ?></td>
                             <td>
                                 <div class="list-table__actions">
                                     <?php if (!empty($buttonPermissions['view'])) : ?>

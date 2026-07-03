@@ -47,7 +47,7 @@
                 ?>
                     <div class="view-field">
                         <dt><?= $label ?></dt>
-                        <dd><?= htmlspecialchars($value) ?></dd>
+                        <dd><?= esc($value) ?></dd>
                     </div>
                 <?php
                         }

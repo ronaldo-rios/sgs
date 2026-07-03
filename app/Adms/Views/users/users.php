@@ -39,9 +39,9 @@ $buttonPermissions = $buttonpermissions ?? [];
                     foreach ($users as $user) :
                     ?>
                         <tr>
-                            <td><?= htmlspecialchars($user['name']) ?></td>
-                            <td><?= htmlspecialchars($user['email']) ?></td>
-                            <td><?= htmlspecialchars($user['user']) ?></td>
+                            <td><?= esc($user['name']) ?></td>
+                            <td><?= esc($user['email']) ?></td>
+                            <td><?= esc($user['user']) ?></td>
                             <td>
                                 <div class="list-table__actions">
                                     <?php if (!empty($buttonPermissions['view'])) : ?>

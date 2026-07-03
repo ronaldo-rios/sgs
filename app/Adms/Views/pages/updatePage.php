@@ -22,31 +22,31 @@
     <div class="form-card">
         <form action="" method="POST" id="form-editpage" class="app-form form-grid">
             <?= \App\Helpers\Csrf::field() ?>
-            <input type="hidden" name="id" value="<?= $page['id'] ?>">
+            <input type="hidden" name="id" value="<?= (int) $page['id'] ?>">
 
             <div class="form-field form-field--full">
                 <label for="name_page">Nome da página</label>
-                <input type="text" id="name_page" name="name_page" value="<?= $page['name_page'] ?? '' ?>" placeholder="Nome da página" required>
+                <input type="text" id="name_page" name="name_page" value="<?= esc($page['name_page'] ?? '') ?>" placeholder="Nome da página" required>
             </div>
 
             <div class="form-field">
                 <label for="controller">Classe</label>
-                <input type="text" id="controller" name="controller" value="<?= $page['controller'] ?? '' ?>" placeholder="Controller da rota Ex: ListUsers" required>
+                <input type="text" id="controller" name="controller" value="<?= esc($page['controller'] ?? '') ?>" placeholder="Controller da rota Ex: ListUsers" required>
             </div>
 
             <div class="form-field">
                 <label for="method">Método</label>
-                <input type="text" id="method" name="method" value="<?= $page['method'] ?? '' ?>" placeholder="Método da rota" required>
+                <input type="text" id="method" name="method" value="<?= esc($page['method'] ?? '') ?>" placeholder="Método da rota" required>
             </div>
 
             <div class="form-field">
                 <label for="controller_in_the_main">Classe no Menu</label>
-                <input type="text" id="controller_in_the_main" name="controller_in_the_main" value="<?= $page['controller_in_the_main'] ?? '' ?>" placeholder="Controller exibido no menu. Ex: list-users" required>
+                <input type="text" id="controller_in_the_main" name="controller_in_the_main" value="<?= esc($page['controller_in_the_main'] ?? '') ?>" placeholder="Controller exibido no menu. Ex: list-users" required>
             </div>
 
             <div class="form-field">
                 <label for="method_in_the_main">Método principal</label>
-                <input type="text" id="method_in_the_main" name="method_in_the_main" value="<?= $page['method_in_the_main'] ?? '' ?>" placeholder="Método exibido no menu" required>
+                <input type="text" id="method_in_the_main" name="method_in_the_main" value="<?= esc($page['method_in_the_main'] ?? '') ?>" placeholder="Método exibido no menu" required>
             </div>
 
             <div class="form-field">
@@ -54,8 +54,8 @@
                 <select id="page_type_id" name="page_type_id" required>
                     <option value="" disabled <?= empty($page['page_type_id']) ? 'selected' : '' ?>>Selecione...</option>
                     <?php foreach ($page_types as $type) : ?>
-                        <option value="<?= $type['id'] ?>" <?= ($page['page_type_id'] ?? '') == $type['id'] ? 'selected' : '' ?>>
-                            <?= $type['type_name'] ?>
+                        <option value="<?= (int) $type['id'] ?>" <?= ($page['page_type_id'] ?? '') == $type['id'] ? 'selected' : '' ?>>
+                            <?= esc($type['type_name']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -66,8 +66,8 @@
                 <select id="page_module_id" name="page_module_id" required>
                     <option value="" disabled <?= empty($page['page_module_id']) ? 'selected' : '' ?>>Selecione...</option>
                     <?php foreach ($page_modules as $module) : ?>
-                        <option value="<?= $module['id'] ?>" <?= ($page['page_module_id'] ?? '') == $module['id'] ? 'selected' : '' ?>>
-                            <?= $module['name_module'] ?>
+                        <option value="<?= (int) $module['id'] ?>" <?= ($page['page_module_id'] ?? '') == $module['id'] ? 'selected' : '' ?>>
+                            <?= esc($module['name_module']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -99,12 +99,12 @@
 
             <div class="form-field">
                 <label for="icon">Ícone</label>
-                <input type="text" id="icon" name="icon" value="<?= $page['icon'] ?? '' ?>" placeholder="Ex.: fa-solid fa-house">
+                <input type="text" id="icon" name="icon" value="<?= esc($page['icon'] ?? '') ?>" placeholder="Ex.: fa-solid fa-house">
             </div>
 
             <div class="form-field form-field--full">
                 <label for="obs">Observação</label>
-                <textarea id="obs" name="obs" placeholder="Observação (opcional)"><?= $page['obs'] ?? '' ?></textarea>
+                <textarea id="obs" name="obs" placeholder="Observação (opcional)"><?= esc($page['obs'] ?? '') ?></textarea>
             </div>
 
             <button type="submit" name="send_update_page" value="Atualizar">Atualizar</button>

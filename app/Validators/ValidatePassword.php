@@ -32,11 +32,6 @@ class ValidatePassword
             Flash::danger("A senha deve conter pelo menos uma letra maiúscula, uma letra minúscula e um número!");
             self::$result = false;
             return;
-        } 
-        else if (stristr($password, "'")) {
-            Flash::danger("Caractere ( ' ) não permitido!");
-            self::$result = false;
-            return;
         }
         else {
             self::$result = true;

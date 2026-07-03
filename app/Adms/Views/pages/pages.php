@@ -38,9 +38,9 @@ $buttonPermissions = $buttonpermissions ?? [];
                 <tbody>
                     <?php foreach ($pages as $page) : ?>
                         <tr>
-                            <td><?= htmlspecialchars($page['name_page']) ?></td>
-                            <td><?= htmlspecialchars($page['type_name']) ?></td>
-                            <td><?= htmlspecialchars($page['module_name']) ?></td>
+                            <td><?= esc($page['name_page']) ?></td>
+                            <td><?= esc($page['type_name']) ?></td>
+                            <td><?= esc($page['module_name']) ?></td>
                             <td><?= (int) $page['active_status'] === 1 ? 'Ativo' : 'Inativo' ?></td>
                             <td>
                                 <div class="list-table__actions">

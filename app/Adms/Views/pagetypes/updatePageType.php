@@ -18,11 +18,11 @@
     <div class="form-card">
         <form action="" method="POST" id="form-editpagetype" class="app-form">
             <?= \App\Helpers\Csrf::field() ?>
-            <input type="hidden" name="id" value="<?= htmlspecialchars($pagetype['id']) ?>">
+            <input type="hidden" name="id" value="<?= esc($pagetype['id']) ?>">
 
             <label for="type_name">Nome</label>
             <input type="text" id="type_name" name="type_name"
-                value="<?= htmlspecialchars($pagetype['type_name'] ?? '') ?>"
+                value="<?= esc($pagetype['type_name'] ?? '') ?>"
                 placeholder="Nome do tipo de página" required>
 
             <button type="submit" name="send_update_page_type" value="Atualizar">Atualizar</button>
