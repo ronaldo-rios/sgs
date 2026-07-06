@@ -22,6 +22,11 @@ $buttonPermissions = $buttonpermissions ?? [];
     <?php \App\Helpers\Flash::display(); ?>
     <div id="msg"></div>
 
+    <form action="<?= \Core\Config::url() ?>/users/index" method="GET" class="list-search" role="search">
+        <input type="search" name="search" value="<?= esc($search ?? '') ?>" placeholder="Buscar por nome ou e-mail...">
+        <button type="submit" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
     <?php if (!empty($users)) : ?>
         <div class="list-table-wrapper">
             <table class="list-table">

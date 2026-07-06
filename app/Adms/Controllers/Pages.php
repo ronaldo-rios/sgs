@@ -13,15 +13,13 @@ class Pages
     public function index(int|string|null $page = null): void
     {
         $page = (int) $page ? $page : 1;
+        $search = filter_input(INPUT_GET, 'search');
         $pages = new ListPagesModel();
-        $pagesResult = $pages->list($page);
+        $pagesResult = $pages->list($page, $search);
 
-        if($pagesResult !== []){
-            $this->data['pages'] = $pagesResult;
-            $this->data['pagination'] = $pages->getPagination();
-        } else {
-            $this->data['pages'] = [];
-        }
+        $this->data['pages'] = $pagesResult !== [] ? $pagesResult : [];
+        $this->data['pagination'] = $pages->getPagination();
+        $this->data['search'] = $search;
 
         $buttons = [
             'add'    => ['menu_controller' => 'add-page', 'menu_method' => 'index'],

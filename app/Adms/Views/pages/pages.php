@@ -20,6 +20,11 @@ $buttonPermissions = $buttonpermissions ?? [];
     <?php \App\Helpers\Flash::display(); ?>
     <div id="msg"></div>
 
+    <form action="<?= \Core\Config::url() ?>/pages/index" method="GET" class="list-search" role="search">
+        <input type="search" name="search" value="<?= esc($search ?? '') ?>" placeholder="Buscar por nome...">
+        <button type="submit" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
     <?php
     /** @var array<int, array<string, mixed>> $pages */
     if (!empty($pages)) :
