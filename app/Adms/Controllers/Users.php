@@ -11,11 +11,13 @@ class Users
     public function index(int|string|null $page = null): void
     {
         $page = (int) $page ? $page : 1;
+        $search = filter_input(INPUT_GET, 'search');
         $listUsers = new ListUsersModel();
-        $users = $listUsers->list($page);
+        $users = $listUsers->list($page, $search);
 
         $data['users'] = is_array($users) ? $users : [];
         $data['pagination'] = $listUsers->getPagination();
+        $data['search'] = $search;
 
         $buttons = [
             'add'    => ['menu_controller' => 'add-user', 'menu_method' => 'index'],
