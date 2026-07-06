@@ -4,6 +4,7 @@ namespace App\Adms\Models;
 
 use App\Adms\Enum\ConfigEmails;
 use App\Adms\Models\ConfigEmailCredencialsModel;
+use App\Mail\EmailBuilder;
 use App\Helpers\Connection;
 use App\Helpers\Flash;
 use App\Validators\ValidateEmptyField;
@@ -86,8 +87,7 @@ class RecoverPasswordModel
 
     private function sendEmail(array $resultUser): bool
     {
-        $this->emailHtml($resultUser);
-        $this->emailText($resultUser);
+        $this->buildEmailContent($resultUser);
 
         $emailCreencials = new ConfigEmailCredencialsModel();
         $sent = $emailCreencials->readEmailCredencials(
@@ -105,25 +105,22 @@ class RecoverPasswordModel
         }
     }
 
-    private function emailHtml(array $result): void
+    private function buildEmailContent(array $result): void
     {
         $name = explode(" ", $result['name']);
         $this->firstName = $name[0];
-        $this->emailData['toEmail'] = $result['email'];
-        $this->emailData['toName'] = $result['name'];
-        $this->emailData['subject'] = 'Recuperar Senha';
 
         $url = Config::url() . "/update-password/index?key={$result['recover_password']}";
-        $this->emailData['contentHtml'] = "<a><p>Olá <Strong>{$this->firstName}</strong>! Você solicitou a recuperação de seu acesso. 
-        Clique no link para atualizar sua senha!</p>";
-        $this->emailData['contentHtml'] .= "<a href='$url'>{$url}</a><br><br>";
-    }
 
-    private function emailText(array $result): void
-    {
-        $url = Config::url() . "/update-password/index?key={$result['recover_password']}";
-        $this->emailData['contentText'] = "Olá {$this->firstName}! Você solicitou a recuperação de seu acesso. 
-        Clique no link para atualizar sua senha!";
-        $this->emailData['contentText'] .= $url . "\n\n";
+        $email = EmailBuilder::make()
+            ->greeting($this->firstName)
+            ->line('Você solicitou a recuperação do seu acesso. Clique no link abaixo para atualizar sua senha:')
+            ->link($url);
+
+        $this->emailData['toEmail']     = $result['email'];
+        $this->emailData['toName']      = $result['name'];
+        $this->emailData['subject']     = 'Recuperar Senha';
+        $this->emailData['contentHtml'] = $email->html();
+        $this->emailData['contentText'] = $email->text();
     }
 }

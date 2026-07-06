@@ -4,6 +4,7 @@ namespace App\adms\Models;
 
 use App\Adms\Enum\ConfigEmails;
 use App\Adms\Models\ConfigEmailCredencialsModel;
+use App\Mail\EmailBuilder;
 use App\Validators\ValidateEmptyField;
 use App\Helpers\Connection;
 use App\Helpers\Flash;
@@ -99,8 +100,7 @@ class NewConfirmEmailModel
 
     private function sendNewConfirmEmail(array $result): bool
     {
-        $this->emailHtml($result);
-        $this->emailText($result);
+        $this->buildEmailContent($result);
 
         $configEmailCredencials = new ConfigEmailCredencialsModel();
         $sent = $configEmailCredencials->readEmailCredencials(
@@ -119,23 +119,22 @@ class NewConfirmEmailModel
         
     }
 
-    private function emailHtml(array $result): void
+    private function buildEmailContent(array $result): void
     {
         $name = explode(" ", $result['name']);
         $this->firstName = $name[0];
-        $this->emailData['toEmail'] = $result['email'];
-        $this->emailData['toName'] = $result['name'];
-        $this->emailData['subject'] = 'Confirmação de cadastro';
 
         $url = Config::url() . "/confirm-email/index?key={$result['confirm_email']}";
-        $this->emailData['contentHtml'] = "<a><p>Olá <Strong>{$this->firstName}</strong>! Clique no link para confirmar seu cadastro!</p>";
-        $this->emailData['contentHtml'] .= "<a href='$url'>{$url}</a><br><br>";
-    }
 
-    private function emailText(array $result): void
-    {
-        $url = Config::url() . "/conf-email/index?key={$result['confirm_email']}";
-        $this->emailData['contentText'] = "Olá {$this->firstName}! Clique no link para confirmar seu cadastro!";
-        $this->emailData['contentText'] .= $url . "\n\n";
+        $email = EmailBuilder::make()
+            ->greeting($this->firstName)
+            ->line('Clique no link abaixo para confirmar seu cadastro:')
+            ->link($url);
+
+        $this->emailData['toEmail']     = $result['email'];
+        $this->emailData['toName']      = $result['name'];
+        $this->emailData['subject']     = 'Confirmação de cadastro';
+        $this->emailData['contentHtml'] = $email->html();
+        $this->emailData['contentText'] = $email->text();
     }
 }
