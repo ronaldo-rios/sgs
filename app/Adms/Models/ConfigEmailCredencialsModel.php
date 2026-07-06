@@ -21,9 +21,9 @@ class ConfigEmailCredencialsModel
         $readEmailCredencials = $this->conn->prepare(self::queryCredentials());
         $readEmailCredencials->bindValue(':id', $optionConfigEmail, \PDO::PARAM_INT);
         $readEmailCredencials->execute();
-        $resultDb = (array) $readEmailCredencials->fetch();
+        $resultDb = $readEmailCredencials->fetch(\PDO::FETCH_ASSOC);
 
-        if (!empty($resultDb)) {
+        if (! empty($resultDb)) {
             $sendEmail = new SendEmail();
             return $sendEmail->send($resultDb, $emailData);
         }
