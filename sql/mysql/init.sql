@@ -256,10 +256,23 @@ WHERE al.order_level = 1
         'UpdateAccessLevel'
   );
 
+-- The default SUPERADM user is always linked to the "Super Admin" level and the "Confirmed" situation
+-- by searching for the ids by name, ensuring the correct link even if the ids change.
 INSERT INTO `users`
 (`name`, `email`, `user`, `password`, `user_situation_id`, `access_level_id`, `created_at`)
-VALUES -- Senha do usuário padrão sem o hash: Secret123
-('Test User', 'super.adm@teste.com', 'SUPERADM' , '$argon2id$v=19$m=65536,t=4,p=1$eE93QlNBaS5mVm9taUR2Tg$fNszblqZo9l6xSdrmyn4+/9qGHDfwvHzH7kVOCzOn/4', 1, 1, NOW());
+SELECT -- User password in the hash: Secret123
+    'Test User',
+    'superadm@teste.com',
+    'SUPERADM',
+    '$argon2id$v=19$m=65536,t=4,p=1$eE93QlNBaS5mVm9taUR2Tg$fNszblqZo9l6xSdrmyn4+/9qGHDfwvHzH7kVOCzOn/4',
+    us.id,
+    al.id,
+    NOW()
+FROM `users_situation` AS us
+CROSS JOIN `access_levels` AS al
+WHERE us.situation_name = 'Confirmado'
+  AND al.access_level = 'Super Admin'
+LIMIT 1;
 
 -- Example of email configuration. Select the email configuration that you want to use and insert the data in the table config_emails
 -- INSERT INTO `config_emails` (`id`, `title`, `name`, `email`, `host`, `username`, `password`, `smtp_secure`, `port`, `created_at`)
