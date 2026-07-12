@@ -145,6 +145,179 @@ CREATE TABLE `page_levels`(
 ) ENGINE=InnoDB
 COMMENT='Pages that the user can access according to their permissions';
 
+CREATE TABLE `courses` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `name` VARCHAR(100) NOT NULL COMMENT 'Course name',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB
+COMMENT='Courses offered by the institution';
+
+CREATE TABLE `course_classes` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `name` VARCHAR(100) NOT NULL COMMENT 'Class/group name (turma)',
+    `course_id` INT NOT NULL COMMENT 'Fk of courses',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    CONSTRAINT `fk_course_classes_with_course_id`
+    FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Course classes/groups (turmas) linked to a course';
+
+CREATE TABLE `patient_profiles` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `user_id` INT NOT NULL COMMENT 'Fk of users (patient)',
+    `student_number` VARCHAR(20) NOT NULL COMMENT 'Student registration',
+    `birth_date` DATE NULL COMMENT 'Date of birth',
+    `phone` VARCHAR(20) NULL COMMENT 'Phone number',
+    `address` VARCHAR(500) NULL COMMENT 'Address',
+    `course_id` INT NULL COMMENT 'Fk of courses',
+    `course_class_id` INT NULL COMMENT 'Fk of course_classes',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_patient_profiles_user_id` (`user_id`),
+    UNIQUE KEY `uq_patient_profiles_student_number` (`student_number`),
+    CONSTRAINT `fk_patient_profiles_with_user_id`
+    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `fk_patient_profiles_with_course_id`
+    FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT `fk_patient_profiles_with_course_class_id`
+    FOREIGN KEY (`course_class_id`) REFERENCES `course_classes`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Extra profile data for users with the Patient access level';
+
+CREATE TABLE `professional_profiles` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `user_id` INT NOT NULL COMMENT 'Fk of users (professional)',
+    `council_type` VARCHAR(20) NULL COMMENT 'Council: CRM, COREN, etc',
+    `council_number` VARCHAR(30) NULL COMMENT 'Registration number',
+    `council_uf` CHAR(2) NULL COMMENT 'State (UF) of the registration',
+    `qualification` VARCHAR(50) NULL COMMENT 'Ex: Technician, Bachelor',
+    `admission_date` DATE NOT NULL COMMENT 'Contract admission date',
+    `dismissal_date` DATE NULL DEFAULT NULL COMMENT 'Contract dismissal date',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_professional_profiles_user_id` (`user_id`),
+    CONSTRAINT `fk_professional_profiles_with_user_id`
+    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Employment and professional council data for staff users';
+
+CREATE TABLE `medical_records` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `patient_user_id` INT NOT NULL COMMENT 'Fk of users (patient)',
+    `professional_user_id` INT NOT NULL COMMENT 'Fk of users (professional owner)',
+    `health_plan` VARCHAR(100) NULL COMMENT 'Health insurance plan',
+    `sus_card_number` VARCHAR(50) NULL COMMENT 'SUS card number',
+    `allergy_medication` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `allergy_desc` VARCHAR(255) NULL COMMENT 'Allergy description',
+    `controlled_medication` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `medication_desc` VARCHAR(255) NULL COMMENT 'Medication description',
+    `diabetes` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `high_blood_pressure` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `low_blood_pressure` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `asthma` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `bronchitis` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `anemia` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `anxiety` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `insomnia` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `hemophilia` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `tuberculosis` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `epilepsy` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `fainting` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `smoker` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = Yes | 0 = No',
+    `other` VARCHAR(255) NULL COMMENT 'Other conditions',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_medical_records_patient` (`patient_user_id`),
+    CONSTRAINT `fk_medical_records_with_patient_user_id`
+    FOREIGN KEY (`patient_user_id`) REFERENCES `users`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `fk_medical_records_with_professional_user_id`
+    FOREIGN KEY (`professional_user_id`) REFERENCES `users`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Patient health record (one per patient)';
+
+CREATE TABLE `consultations` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `medical_record_id` INT NOT NULL COMMENT 'Fk of medical_records',
+    `professional_user_id` INT NOT NULL COMMENT 'Fk of users (professional)',
+    `subjective` TEXT NOT NULL COMMENT 'Subjective (patients complaint)',
+    `objective` TEXT NOT NULL COMMENT 'Objective (patients symptoms)',
+    `assessment` TEXT NOT NULL COMMENT 'Assessment (evaluation of the patient)',
+    `plan` TEXT NOT NULL COMMENT 'Plan (treatment plan)',
+    `consultation_date` DATETIME NOT NULL COMMENT 'Date/time of the consultation',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    CONSTRAINT `fk_consultations_with_medical_record_id`
+    FOREIGN KEY (`medical_record_id`) REFERENCES `medical_records`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `fk_consultations_with_professional_user_id`
+    FOREIGN KEY (`professional_user_id`) REFERENCES `users`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Subjective, Objective, Assessment and Plan consultation notes (many per medical record)';
+
+CREATE TABLE `medical_certificates` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `patient_user_id` INT NOT NULL COMMENT 'Fk of users (patient)',
+    `professional_user_id` INT NOT NULL COMMENT 'Fk of users (professional)',
+    `issued_at` DATETIME NOT NULL COMMENT 'Issue date/time (data_cadastrada)',
+    `description` VARCHAR(250) NOT NULL COMMENT 'Description',
+    `reason` VARCHAR(250) NOT NULL COMMENT 'Reason (motivo)',
+    `start_date` DATE NOT NULL COMMENT 'Leave start date',
+    `end_date` DATE NOT NULL COMMENT 'Leave end date',
+    `document` VARCHAR(255) NULL COMMENT 'Uploaded certificate file name',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    CONSTRAINT `fk_medical_certificates_with_patient_user_id`
+    FOREIGN KEY (`patient_user_id`) REFERENCES `users`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `fk_medical_certificates_with_professional_user_id`
+    FOREIGN KEY (`professional_user_id`) REFERENCES `users`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Medical certificates issued to patients';
+
+CREATE TABLE `vaccines` (
+    `id` INT NOT NULL AUTO_INCREMENT COMMENT 'Id',
+    `name` VARCHAR(100) NOT NULL COMMENT 'Vaccine name',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB
+COMMENT='Vaccine catalog';
+
+CREATE TABLE `patient_vaccines` (
+    `patient_user_id` INT NOT NULL COMMENT 'Fk of users (patient)',
+    `vaccine_id` INT NOT NULL COMMENT 'Fk of vaccines',
+    `applied_at` DATETIME NOT NULL COMMENT 'Application date/time',
+    `obs` VARCHAR(255) NULL COMMENT 'Observation',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (`patient_user_id`, `vaccine_id`, `applied_at`),
+    CONSTRAINT `fk_patient_vaccines_with_patient_user_id`
+    FOREIGN KEY (`patient_user_id`) REFERENCES `users`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `fk_patient_vaccines_with_vaccine_id`
+    FOREIGN KEY (`vaccine_id`) REFERENCES `vaccines`(`id`)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB
+COMMENT='Vaccines applied to patients';
+
 INSERT INTO `colors`(id, color_name, color, created_at) 
 VALUES
     (1, 'Azul', '#0275D8', NOW()),
@@ -183,7 +356,8 @@ VALUES
 
 INSERT INTO `page_modules`(id, type_module, name_module, order_module, created_at)
 VALUES
-    (1, 'Adms', 'Administrativo', 1, NOW());
+    (1, 'Adms', 'Administrativo', 1, NOW()),
+    (2, 'Health', 'Saúde', 2, NOW());
 
 INSERT INTO `pages`
     (controller, method, controller_in_the_main, method_in_the_main, name_page, public, enable_in_sidebar, icon, active_status, page_type_id, page_module_id, created_at)
